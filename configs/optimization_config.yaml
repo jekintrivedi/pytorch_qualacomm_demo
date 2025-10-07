@@ -1,0 +1,25 @@
+# Optimization Configuration
+quantization:
+  enabled: true
+  method: "post_training"  # Options: post_training, qat, dynamic
+  backend: "qnnpack"
+  calibration_samples: 1000
+
+pruning:
+  enabled: true
+  method: "magnitude"  # Options: magnitude, structured, gradual
+  sparsity: 0.3
+  structured_pruning:
+    enabled: true
+    channel_sparsity: 0.2
+
+onnx:
+  enabled: true
+  opset_version: 11
+  dynamic_axes: true
+  optimization_level: "all"
+
+compression:
+  enabled: true
+  target_size_mb: 10
+  target_latency_ms: 50

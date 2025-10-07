@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+  # Development environment
+  dev:
+    build:
+      context: .
+      target: development
+    ports:
+      - "8888:8888"  # Jupyter
+      - "5000:5000"  # Flask API
+      - "6006:6006"  # TensorBoard
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app/src
+      - CUDA_VISIBLE_DEVICES=0
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+
+  # Production deployment
+  production:
+    build:
+      context: .
+      target: production
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models:/app/models:ro
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app/src
+      - MODEL_PATH=/app/models
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+
+  # Model training service
+  trainer:
+    build:
+      context: .
+      target: base
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app/src
+      - CUDA_VISIBLE_DEVICES=0
+    command: python scripts/train_model.py
+
+  # Model optimization service
+  optimizer:
+    build:
+      context: .
+      target: base
+    volumes:
+      - .:/app
+      - ./models:/app/models
+    environment:
+      - PYTHONPATH=/app/src
+    command: python scripts/optimize_model.py
+
+  # Benchmarking service
+  benchmark:
+    build:
+      context: .
+      target: base
+    volumes:
+      - .:/app
+      - ./models:/app/models
+      - ./benchmarks:/app/benchmarks
+    environment:
+      - PYTHONPATH=/app/src
+    command: python scripts/benchmark.py
+
+  # Testing service
+  test:
+    build:
+      context: .
+      target: development
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app/src
+    command: pytest src/testing/ -v --cov=src --cov-report=html
+
+volumes:
+  models:
+  data:
+  logs:
+  benchmarks:

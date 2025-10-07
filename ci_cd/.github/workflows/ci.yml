@@ -1,0 +1,42 @@
+name: ML Model CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  ci-cd-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+        pip install pytest pytest-cov flake8 bandit
+
+    - name: Set environment variables
+      run: |
+        echo "BUILD_TIMESTAMP=$(date -u +%Y%m%d_%H%M%S)" >> $GITHUB_ENV
+        echo "GIT_COMMIT=${{ github.sha }}" >> $GITHUB_ENV
+
+    - name: Run CI/CD Pipeline
+      run: |
+        python ci_cd/pipeline.py
+
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: pipeline-artifacts
+        path: |
+          models/
+          pipeline_report.json

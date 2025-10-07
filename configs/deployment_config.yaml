@@ -1,0 +1,25 @@
+# Deployment Configuration
+target_platform:
+  name: "qualcomm_snapdragon"
+  backend: "qnn_htp"  # Options: qnn_htp, qnn_gpu, qnn_cpu
+  precision: "fp16"   # Options: fp32, fp16, int8
+
+performance_requirements:
+  max_latency_ms: 50
+  min_throughput_fps: 20
+  max_memory_mb: 64
+  max_power_mw: 200
+
+runtime:
+  batch_size: 1
+  num_threads: 2
+  memory_pool_mb: 32
+  enable_profiling: false
+  safety_checks: true
+  fallback_enabled: true
+
+validation:
+  min_accuracy: 0.90
+  max_accuracy_drop: 0.05
+  benchmark_iterations: 100
+  warmup_iterations: 10
