@@ -1,7 +1,7 @@
 # AI Model Deployment & Optimization Showcase
 
 ## Overview
-This project demonstrates comprehensive ML model optimization and deployment skills specifically tailored for automotive AI systems and Qualcomm hardware deployment.
+This project demonstrates ML model optimization and deployment skills specifically tailored for Automotive Qualcomm hardware deployment.
 
 ## Project Structure
 ```
@@ -112,18 +112,6 @@ ai-model-deployment-showcase/
    python scripts/deploy_model.py
    ```
 
-## Skills Demonstrated
-
-✅ PyTorch model development and optimization
-✅ ONNX conversion and deployment pipeline
-✅ Neural network quantization and pruning techniques
-✅ Qualcomm QNN SDK integration for automotive hardware
-✅ Embedded systems optimization and memory management
-✅ C++ performance programming with SIMD optimizations
-✅ CI/CD pipeline automation for ML deployment
-✅ Unit testing and code coverage analysis
-✅ Performance profiling (latency, energy, memory)
-✅ Cross-platform development and deployment
 
 ## License
 MIT License - Portfolio Showcase Project
